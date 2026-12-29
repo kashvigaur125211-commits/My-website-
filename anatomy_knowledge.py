@@ -1,0 +1,273 @@
+"""Verified educational reference metadata for supported organs, labels, and datasets.
+
+Strictly separates:
+- Reference labels (from verified dataset ground truth)
+- Educational context (general textbook overview, non-diagnostic)
+"""
+from __future__ import annotations
+
+# BrainWeb discrete phantom labels (source: McGill University BrainWeb)
+# https://brainweb.bic.mni.mcgill.ca/brainweb/anatomic_normal.html
+# https://brainweb.bic.mni.mcgill.ca/brainweb/anatomic_ms.html
+BRAINWEB_LABELS: dict[int, dict] = {
+    0: {
+        "id": 0,
+        "name": "Background",
+        "short_name": "Background",
+        "color": [0, 0, 0],
+        "hex": "#1B1921",
+        "clickable": False,
+        "location": "Exterior space surrounding the head phantom in the imaging field of view.",
+        "function": "Non-anatomical air/background reference region outside biological tissue.",
+        "features": "Very low (near-zero) signal intensity with minor background noise.",
+        "conditions": "No anatomical pathology represented. Used to assess background noise floor and signal-to-noise ratio.",
+    },
+    1: {
+        "id": 1,
+        "name": "Cerebrospinal Fluid (CSF)",
+        "short_name": "CSF",
+        "color": [86, 178, 224],
+        "hex": "#56B2E0",
+        "clickable": True,
+        "location": "Surrounds the brain and spinal cord within the subarachnoid space and fills the cerebral ventricles.",
+        "function": "Cushions and buoys the brain, transports nutrients, removes metabolic waste, and helps regulate intracranial pressure.",
+        "features": "Appears dark (hypointense) on T1-weighted MRI and bright (hyperintense) on T2-weighted MRI.",
+        "conditions": "General educational note: abnormal CSF volume or circulation can be associated with conditions such as hydrocephalus, intracranial hypertension, or meningitis (symptoms may include headache, nausea, or visual changes).",
+    },
+    2: {
+        "id": 2,
+        "name": "Grey Matter",
+        "short_name": "Grey Matter",
+        "color": [155, 134, 214],
+        "hex": "#9B86D6",
+        "clickable": True,
+        "location": "Forms the folded outer cerebral cortex, cerebellar cortex, and deep subcortical nuclei.",
+        "function": "Contains neuronal cell bodies, dendrites, and synapses responsible for processing sensory input, motor control, memory, language, and cognition.",
+        "features": "Intermediate intensity on both T1- and T2-weighted MRI; follows cortical gyri and sulci folding patterns.",
+        "conditions": "General educational note: grey matter changes are studied in neurodegenerative conditions, epilepsy, and chronic inflammatory disorders (symptoms depend on affected region and may involve memory, speech, or motor control).",
+    },
+    3: {
+        "id": 3,
+        "name": "White Matter",
+        "short_name": "White Matter",
+        "color": [243, 210, 122],
+        "hex": "#F3D27A",
+        "clickable": True,
+        "location": "Located beneath the cortical grey matter, composing the bulk of deep cerebral hemispheres and connecting pathways.",
+        "function": "Composed primarily of myelinated axons that rapidly relay electrical signals between distant grey matter regions and across hemispheres.",
+        "features": "Brighter than grey matter on T1-weighted MRI and darker than grey matter on T2-weighted MRI due to myelin lipid content.",
+        "conditions": "General educational note: white matter alterations occur in demyelinating disorders (such as multiple sclerosis), small-vessel ischemic changes, and leukodystrophies (symptoms may include weakness, numbness, fatigue, or coordination difficulty).",
+    },
+    4: {
+        "id": 4,
+        "name": "Adipose Tissue (Fat)",
+        "short_name": "Fat",
+        "color": [242, 168, 98],
+        "hex": "#F2A862",
+        "clickable": True,
+        "location": "Extracranial subcutaneous layers around the scalp and orbital/facial spaces.",
+        "function": "Provides thermal insulation, mechanical cushioning, and energy storage around cranial structures.",
+        "features": "Characteristically bright (hyperintense) on conventional T1-weighted MRI and relatively bright on standard spin-echo T2-weighted MRI.",
+        "conditions": "General educational note: normal cranial/scalp adipose layer. In imaging physics, high fat signal can contribute to chemical-shift artifacts.",
+    },
+    5: {
+        "id": 5,
+        "name": "Muscle / Skin",
+        "short_name": "Muscle/Skin",
+        "color": [126, 196, 152],
+        "hex": "#7EC498",
+        "clickable": True,
+        "location": "Extracranial soft tissue covering the skull, including scalp musculature and deep dermal layers.",
+        "function": "Protects the cranium, enables facial and jaw movement, and contributes to cranial support.",
+        "features": "Intermediate-to-low signal intensity on T2-weighted MRI; intermediate signal on T1-weighted MRI.",
+        "conditions": "General educational note: included in BrainWeb primarily to model realistic extracranial signal and attenuation rather than focal pathology.",
+    },
+    6: {
+        "id": 6,
+        "name": "Skin",
+        "short_name": "Skin",
+        "color": [232, 157, 178],
+        "hex": "#E89DB2",
+        "clickable": True,
+        "location": "Outermost boundary layer enclosing the head phantom.",
+        "function": "Acts as a protective barrier against physical injury, pathogens, and fluid loss.",
+        "features": "Thin superficial rim bordering the background; moderate signal depending on sequence.",
+        "conditions": "General educational note: serves as an external anatomical landmark in neuroimaging registration and skull-stripping workflows.",
+    },
+    7: {
+        "id": 7,
+        "name": "Skull",
+        "short_name": "Skull",
+        "color": [201, 196, 189],
+        "hex": "#C9C4BD",
+        "clickable": True,
+        "location": "Rigid bony vault encircling the intracranial cavity between scalp soft tissue and meninges/CSF.",
+        "function": "Provides structural protection to the brain and supports facial and sensory organs.",
+        "features": "Very low signal (dark cortical bone rim) on both T1- and T2-weighted MRI because mobile protons are scarce in dense cortical bone.",
+        "conditions": "General educational note: MRI shows cortical bone indirectly as a signal void; CT is commonly used in clinical settings when detailed bone evaluation is needed.",
+    },
+    8: {
+        "id": 8,
+        "name": "Glial Matter",
+        "short_name": "Glial Matter",
+        "color": [126, 206, 198],
+        "hex": "#7ECEC6",
+        "clickable": True,
+        "location": "Specialized supporting neural tissue class modeled in BrainWeb around select ventricular/tissue boundaries.",
+        "function": "Glial cells (astrocytes, oligodendrocytes, microglia) support neurons, maintain ionic balance, form myelin, and mediate tissue repair.",
+        "features": "Thin transition tissue class visible in the discrete BrainWeb phantom between CSF/parenchyma interfaces.",
+        "conditions": "General educational note: reactive gliosis can occur after diverse neural injuries, though BrainWeb's class 8 is a discrete anatomical phantom component.",
+    },
+    9: {
+        "id": 9,
+        "name": "Connective Tissue",
+        "short_name": "Connective",
+        "color": [182, 162, 142],
+        "hex": "#B6A28E",
+        "clickable": True,
+        "location": "Supporting fibrous tissue around cranial structures and extracranial interfaces.",
+        "function": "Provides structural scaffolding, tensile strength, and tissue attachment between layers.",
+        "features": "Low-to-intermediate signal on MRI depending on water and collagen density.",
+        "conditions": "General educational note: represented in BrainWeb for realistic head-model segmentation rather than specific disease staging.",
+    },
+    10: {
+        "id": 10,
+        "name": "Simulated MS Lesion",
+        "short_name": "MS Lesion",
+        "color": [231, 111, 103],  # anotBLiss coral accent!
+        "hex": "#E76F67",
+        "clickable": True,
+        "location": "Primarily focal regions within cerebral white matter (often periventricular or deep white matter) in the BrainWeb moderate-MS phantom.",
+        "function": "Non-functional focal zone representing simulated inflammatory demyelination — not normal brain tissue.",
+        "features": "Typically appears bright (hyperintense) on T2-weighted MRI due to increased water content from myelin loss and local edema. Total phantom count: 3,512 voxels (verified in discrete model).",
+        "conditions": "General educational note: multiple sclerosis (MS) is an immune-mediated demyelinating condition of the central nervous system. Common educational symptoms include visual disturbance (e.g., optic neuritis), numbness or tingling, fatigue, balance difficulty, and motor weakness. Note: this BrainWeb scan is a published research phantom, NOT a real patient case.",
+    },
+}
+
+KVASIR_V2_CLASSES: dict[str, dict] = {
+    "dyed-lifted-polyps": {
+        "title": "Dyed and Lifted Polyps",
+        "organ": "GI Tract / Colon",
+        "summary": "Polyps injected beneath the mucosa (often with blue dye solution) to lift them safely prior to endoscopic resection.",
+        "function": "Endoscopic lifting technique helps distinguish the mucosa from deeper muscle wall layers during procedure planning.",
+        "conditions": "Related to colorectal polyp evaluation and endoscopic mucosal resection (EMR). Symptoms of polyps are often absent, though bleeding or bowel changes can occur.",
+    },
+    "dyed-resection-margins": {
+        "title": "Dyed Resection Margins",
+        "organ": "GI Tract / Colon",
+        "summary": "Mucosal boundary site visualized after lifting and removing a polyp, highlighting stained tissue edges.",
+        "function": "Allows clinicians to visually inspect the resection bed for residual polyp tissue or early bleeding.",
+        "conditions": "Post-polypectomy endoscopic landmark used in gastrointestinal education; no pixel segmentation mask is provided in Kvasir v2.",
+    },
+    "esophagitis": {
+        "title": "Esophagitis",
+        "organ": "GI Tract / Esophagus",
+        "summary": "Reference class showing mucosal inflammation near the lower esophagus / gastroesophageal junction.",
+        "function": "The esophagus transports swallowed food and liquids from the pharynx to the stomach via peristalsis.",
+        "conditions": "Often linked educationally to gastroesophageal reflux (GERD), infection, or medication irritation. General symptoms may include heartburn, painful swallowing, or regurgitation.",
+    },
+    "normal-cecum": {
+        "title": "Normal Cecum",
+        "organ": "GI Tract / Colon",
+        "summary": "Normal anatomical landmark representing the proximal pouch of the large intestine (where the ileum joins the colon).",
+        "function": "Absorbs water and salts from digested material entering from the small intestine and hosts gut microbiota.",
+        "conditions": "Normal reference anatomy. Visualizing the cecum (often via appendiceal orifice and ileocecal valve) confirms complete colonoscopy.",
+    },
+    "normal-pylorus": {
+        "title": "Normal Pylorus",
+        "organ": "GI Tract / Stomach",
+        "summary": "Normal anatomical landmark showing the muscular sphincter connecting the stomach to the duodenum.",
+        "function": "Regulates controlled gastric emptying of chyme into the small intestine and helps prevent reflux.",
+        "conditions": "Normal reference anatomy. Educational contrast against inflammation, ulcers, or stenosis.",
+    },
+    "normal-z-line": {
+        "title": "Normal Z-Line",
+        "organ": "GI Tract / Esophagus",
+        "summary": "Normal squamocolumnar junction where pale esophageal mucosa meets darker salmon-colored gastric mucosa.",
+        "function": "Serves as a key endoscopic landmark marking the transition from esophagus to stomach.",
+        "conditions": "Normal reference anatomy. Changes in Z-line symmetry or position are studied in esophagitis and Barrett's esophagus.",
+    },
+    "polyps": {
+        "title": "Colorectal Polyps",
+        "organ": "GI Tract / Colon",
+        "summary": "Reference class showing raised mucosal growths protruding into the lumen of the colon or rectum.",
+        "function": "The colon absorbs water and electrolytes and forms stool; abnormal mucosal proliferation creates polyps.",
+        "conditions": "Polyps may be hyperplastic or adenomatous. Most cause no symptoms, though some cause rectal bleeding or bowel habit changes. Note: Kvasir v2 provides image-level class labels only (no pixel mask).",
+    },
+    "ulcerative-colitis": {
+        "title": "Ulcerative Colitis",
+        "organ": "GI Tract / Colon",
+        "summary": "Reference class illustrating diffuse mucosal inflammation, erythema, friability, or ulceration typical of ulcerative colitis.",
+        "function": "Healthy colonic mucosa absorbs fluids and maintains an immune barrier against luminal microbes.",
+        "conditions": "Chronic inflammatory bowel disease affecting the colon/rectum. General educational symptoms may include abdominal cramping, urgent bowel movements, diarrhea, fatigue, and blood in stool.",
+    },
+}
+
+MODALITY_REFERENCE_CARDS = {
+    "kvasir_seg": {
+        "structure": "Polyp Region (Verified Segmentation Mask)",
+        "location": "Protruding mucosal lesion inside the gastrointestinal lumen.",
+        "function": "Reference segmentation mask marks the boundary of the visible polyp for teaching localization vs classification.",
+        "features": "Expert-annotated binary polygon mask paired with RGB endoscopic image (plus bounding box metadata from Kvasir-SEG).",
+        "conditions": "Colorectal polyps are focal mucosal growths. Many are benign, while certain adenomatous polyps carry long-term colorectal cancer risk if undetected. Often asymptomatic; screening colonoscopy is a standard educational topic.",
+    },
+    "bus_uclm": {
+        "structure": "Breast Ultrasound Lesion Region (Verified Mask)",
+        "location": "Focal hypoechoic/echogenic region within breast parenchyma as marked in the BUS-UCLM dataset mask.",
+        "function": "Breast ultrasound uses high-frequency sound waves (without ionizing radiation) to visualize soft-tissue architecture.",
+        "features": "Matched ultrasound frame and segmentation mask. Color-coded masks in BUS-UCLM distinguish benign vs malignant reference classes where present.",
+        "conditions": "General educational note: breast lesions evaluated by ultrasound may represent cysts, fibroadenomas, or solid masses. Clinical workup always requires qualified radiological/pathological review.",
+    },
+    "sample_100": {
+        "structure": "Synthetic Chest X-Ray Nodule (Model Mask)",
+        "location": "Lung field region where a synthetic nodule signature was implanted into the reference radiograph.",
+        "function": "The lungs perform gas exchange (oxygen uptake and carbon dioxide removal) across alveolar-capillary membranes.",
+        "features": "Synthetic nodule overlay mask paired with chest X-ray projection. Clearly labeled as synthetic training/research data.",
+        "conditions": "General educational note: real pulmonary nodules can arise from benign granulomas, infections, scars, or neoplasms. Symptoms are frequently absent for small nodules; evaluation depends on size, history, and follow-up imaging.",
+    },
+    "c3vd": {
+        "structure": "Colon Model Sequence (C3VD Phantom Walkthrough)",
+        "location": "Transverse colon phantom lumen (trans_t1_a sequence).",
+        "function": "3D endoscopy phantom sequence designed for camera navigation, depth/normal study, and colon anatomy walkthrough — NOT disease identification.",
+        "features": "Sequential RGB frames from a physical silicone colon model with realistic haustral folds and lumen lighting.",
+        "conditions": "No disease or lesion labels are present in this sequence. Use it to practice anatomical orientation and sequential endoscopic exploration.",
+    },
+}
+
+DATASET_CITATIONS = {
+    "brainweb": {
+        "name": "McGill BrainWeb Simulated Brain Database",
+        "url": "https://brainweb.bic.mni.mcgill.ca/brainweb/#references",
+        "permission_note": "Published simulated MRI phantoms (not real patients). Approved for educational visualization and non-clinical AI explanation.",
+    },
+    "kvasir_v2": {
+        "name": "Kvasir Dataset v2 (Simula Research Laboratory)",
+        "url": "https://datasets.simula.no/kvasir/",
+        "permission_note": "De-identified real GI endoscopy research images (image-level classes only; no pixel masks). Image bytes kept local by default.",
+    },
+    "kvasir_seg": {
+        "name": "Kvasir-SEG Polyp Segmentation Dataset (Simula)",
+        "url": "https://datasets.simula.no/kvasir-seg/",
+        "permission_note": "De-identified real GI endoscopy images with verified polyp segmentation masks. Image bytes kept local by default.",
+    },
+    "bus_uclm": {
+        "name": "BUS-UCLM Breast Ultrasound Lesion Segmentation Dataset",
+        "url": "https://www.uclm.es/",
+        "permission_note": "De-identified breast ultrasound research images with lesion masks. Image bytes kept local by default.",
+    },
+    "sample_100": {
+        "name": "Synthetic Chest X-Ray Nodule Sample (sample_100)",
+        "url": "",
+        "permission_note": "Synthetic implanted lung nodule radiograph and mask examples. Approved for educational exploration and AI explanation.",
+    },
+    "c3vd": {
+        "name": "C3VD Colonoscopy 3D Video Dataset (trans_t1_a)",
+        "url": "https://durrlab.github.io/C3VD/",
+        "permission_note": "Physical silicone colon phantom sequence for walkthrough (not disease identification). Approved for educational AI explanation.",
+    },
+    "upload": {
+        "name": "User Uploaded Local Image (Private Workspace)",
+        "url": "",
+        "permission_note": "Private to your account. No verified labels available. Kept local by default and never sent to external APIs automatically.",
+    },
+}

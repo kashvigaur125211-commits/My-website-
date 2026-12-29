@@ -1,0 +1,471 @@
+{% extends "base.html" %}
+{% block title %}anotBLiss — Interactive Imaging Lab{% endblock %}
+{% block body_class %}lab-body{% endblock %}
+
+{% block content %}
+<div class="lab-app" id="lab-app">
+  <!-- Top Workspace Header -->
+  <header class="lab-header">
+    <div class="header-left">
+      <button type="button" class="icon-btn mobile-only" id="btn-toggle-left" aria-label="Toggle case library">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10" stroke-linecap="round"/></svg>
+      </button>
+      <div class="brand-lockup compact">
+        <svg class="brand-logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="12" fill="#EDE8FA"/>
+          <path d="M20 9.5c-4.7 0-8.4 3.1-9.2 7.2-.9.5-1.5 1.5-1.5 2.6 0 1.4.9 2.6 2.2 3-.1 3.7 2.4 7.1 6.2 7.9 1 .2 1.8-.5 1.8-1.5V11c0-.8-.7-1.5-1.5-1.5Z" stroke="#392849" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M20 9.5c4.7 0 8.4 3.1 9.2 7.2.9.5 1.5 1.5 1.5 2.6 0 1.4-.9 2.6-2.2 3 .1 3.7-2.4 7.1-6.2 7.9-1 .2-1.8-.5-1.8-1.5V11c0-.8.7-1.5 1.5-1.5Z" stroke="#7863C7" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="25.8" cy="19.6" r="2.6" fill="#E76F67"/>
+        </svg>
+        <span class="brand-wordmark">anot<span class="wordmark-accent">BLiss</span></span>
+      </div>
+      <div class="header-divider"></div>
+      <div class="header-case-info">
+        <span id="header-case-title" class="header-case-title">Loading library…</span>
+        <span id="header-case-badge" class="pill-badge badge-lilac">Educational Lab</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button type="button" class="btn btn-soft btn-sm" id="btn-datasets-info" title="View local dataset status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+        <span>Datasets</span>
+      </button>
+      <button type="button" class="btn btn-soft btn-sm" id="btn-toggle-bit" title="Toggle BIT assistant panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>BIT</span>
+      </button>
+      <div class="user-chip" title="{{ user.email }}">
+        <span class="avatar">{{ user.full_name[0]|upper }}</span>
+        <span class="user-meta">
+          <strong>{{ user.full_name }}</strong>
+          <small>{{ user.institute }}</small>
+        </span>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="btn-logout">Sign out</button>
+    </div>
+  </header>
+
+  <!-- Three-Area Main Workspace -->
+  <div class="lab-grid" id="lab-grid">
+    <!-- Area 1: Compact Left Organ & Case Library -->
+    <aside class="left-panel" id="left-panel" aria-label="Organ library and teaching cases">
+      <div class="panel-section">
+        <div class="section-label-row">
+          <h3>Organs &amp; Modalities</h3>
+          <span class="count-pill" id="case-count-pill">0</span>
+        </div>
+        <div class="organ-pills" id="organ-pills">
+          <button type="button" class="organ-pill is-active" data-organ="Brain">Brain MRI</button>
+          <button type="button" class="organ-pill" data-organ="GI Tract">GI Endoscopy</button>
+          <button type="button" class="organ-pill" data-organ="Breast">Breast US</button>
+          <button type="button" class="organ-pill" data-organ="Chest">Chest X-Ray</button>
+          <button type="button" class="organ-pill" data-organ="My Uploads">My Uploads</button>
+          <button type="button" class="organ-pill" data-organ="All">All</button>
+        </div>
+      </div>
+
+      <div class="panel-section upload-section">
+        <div class="dropzone" id="sidebar-dropzone" role="button" tabindex="0" aria-label="Upload local image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="20" height="20"><path d="M12 16V4M7 9l5-5 5 5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round"/></svg>
+          <div>
+            <strong>Upload local scan</strong>
+            <small>PNG / JPG / TIFF · Private &amp; unlabelled</small>
+          </div>
+          <input type="file" id="file-input" accept=".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff" hidden>
+        </div>
+      </div>
+
+      <div class="panel-section case-list-section">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
+          <input type="search" id="case-search" placeholder="Filter teaching cases…">
+        </div>
+        <div class="case-list" id="case-list" role="list">
+          <div class="empty-state">Loading approved datasets…</div>
+        </div>
+      </div>
+
+      <div class="left-footer-note">
+        Educational research tool only. Never upload patient-identifying data.
+      </div>
+    </aside>
+
+    <!-- Area 2: Large Central Imaging Viewer (~55-60%) -->
+    <main class="center-panel" id="center-panel">
+      <!-- Scan Metadata Header Bar -->
+      <div class="case-meta-bar">
+        <div class="meta-items">
+          <span class="meta-item"><small>File</small> <strong id="meta-filename">—</strong></span>
+          <span class="meta-item"><small>Modality</small> <strong id="meta-modality">—</strong></span>
+          <span class="meta-item"><small>Dimensions</small> <strong id="meta-dimensions">—</strong></span>
+          <span class="meta-item"><small>Source</small> <strong id="meta-source">—</strong></span>
+        </div>
+        <div class="meta-actions">
+          <span id="privacy-badge" class="pill-badge badge-green">Synthetic · AI Vision OK</span>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-start-walkthrough">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>Start Organ Walkthrough</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Central Viewport -->
+      <div class="viewer-card" id="viewer-card">
+        <div class="viewer-stage" id="viewer-stage">
+          <div class="canvas-wrapper" id="canvas-wrapper">
+            <canvas id="scan-canvas"></canvas>
+            <canvas id="mask-canvas"></canvas>
+            <canvas id="annot-canvas"></canvas>
+          </div>
+
+          <div id="viewer-hover-tip" class="hover-tip is-hidden"></div>
+
+          <div id="viewer-drop-overlay" class="drop-overlay is-hidden">
+            <div>
+              <strong>Drop image to inspect privately</strong>
+              <span>No patient-identifying details. Verified labels will be unavailable.</span>
+            </div>
+          </div>
+
+          <div id="viewer-loading" class="viewer-loading is-hidden">
+            <div class="spinner"></div>
+            <span>Loading scan volume…</span>
+          </div>
+
+          <!-- Top-left overlay pills inside viewer -->
+          <div class="viewer-overlay-tl">
+            <span id="slice-indicator-pill" class="viewer-pill is-hidden">Slice 1 / 1</span>
+            <button type="button" id="btn-jump-ms" class="viewer-pill viewer-pill-coral is-hidden" title="Jump to slice with most simulated MS lesion voxels">
+              MS Lesion slice →
+            </button>
+          </div>
+
+          <!-- Top-right zoom readout -->
+          <div class="viewer-overlay-tr">
+            <span id="zoom-readout" class="viewer-pill">100%</span>
+            <span id="rotation-readout" class="viewer-pill is-hidden">0°</span>
+          </div>
+        </div>
+
+        <!-- Working Viewer Toolbar -->
+        <div class="viewer-toolbar" role="toolbar" aria-label="Imaging viewer controls">
+          <div class="tb-group">
+            <button type="button" class="tb-btn" id="tb-zoom-in" title="Zoom in (+)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M11 8v6M8 11h6M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="tb-btn" id="tb-zoom-out" title="Zoom out (-)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="tb-btn" id="tb-pan" title="Toggle pan mode">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="tb-btn" id="tb-fit" title="Fit to viewport">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="tb-btn" id="tb-reset" title="Reset view & filters">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="tb-btn" id="tb-rotate" title="Rotate 90°">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-3-6.7L21 8" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 3v5h-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <div class="tb-divider"></div>
+
+          <div class="tb-group tb-sliders">
+            <label class="tb-slider" title="Brightness">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/></svg>
+              <input type="range" id="tb-brightness" min="40" max="200" value="100" aria-label="Brightness">
+            </label>
+            <label class="tb-slider" title="Contrast">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+              <input type="range" id="tb-contrast" min="40" max="220" value="100" aria-label="Contrast">
+            </label>
+          </div>
+
+          <div class="tb-divider"></div>
+
+          <div class="tb-group">
+            <button type="button" class="tb-btn" id="tb-prev" title="Previous slice / case">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="tb-slice-wrap" id="tb-slice-wrap">
+              <input type="range" id="tb-slice-slider" min="0" max="0" value="0" aria-label="MRI slice slider">
+              <span id="tb-slice-label">1 / 1</span>
+            </div>
+            <button type="button" class="tb-btn" id="tb-next" title="Next slice / case">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <div class="tb-divider"></div>
+
+          <div class="tb-group">
+            <button type="button" class="tb-btn is-active" id="tb-toggle-mask" title="Toggle verified annotation mask overlay">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 18 9 5 9-5" opacity="0.5"/></svg>
+            </button>
+            <label class="tb-slider tb-opacity" title="Mask opacity">
+              <input type="range" id="tb-mask-opacity" min="0" max="100" value="62" aria-label="Mask opacity">
+            </label>
+            <button type="button" class="tb-btn" id="tb-manual-mark" title="Add manual region mark (unverified learner note)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>
+            </button>
+            <button type="button" class="tb-btn" id="tb-fullscreen" title="Toggle fullscreen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="tb-btn tb-btn-accent" id="tb-export" title="Download teaching summary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explicit 3-Concept Separation Strip -->
+      <section class="concept-strip" aria-label="Classification, segmentation, and AI explanation separation">
+        <div class="concept-card concept-class">
+          <div class="concept-tag">1 · Classification</div>
+          <p id="concept-classification">What is shown in the reference image.</p>
+        </div>
+        <div class="concept-card concept-seg">
+          <div class="concept-tag">2 · Segmentation</div>
+          <p id="concept-segmentation">Where the known verified region is located.</p>
+        </div>
+        <div class="concept-card concept-ai">
+          <div class="concept-tag">3 · AI Explanation (BIT)</div>
+          <p>Educational interpretation from Google Gemma 4 — <strong>not</strong> a verified clinical finding.</p>
+        </div>
+      </section>
+
+      <!-- Anatomical Walkthrough Strip & Compact Info Card -->
+      <section class="walkthrough-panel" id="walkthrough-panel">
+        <div class="walkthrough-header">
+          <div>
+            <h3>Verified Anatomical Regions &amp; Walkthrough</h3>
+            <p class="sub-hint" id="walkthrough-hint">Click any highlighted region on the scan or select a verified label below.</p>
+          </div>
+          <div class="walkthrough-nav" id="walkthrough-nav">
+            <button type="button" class="btn btn-soft btn-xs" id="wt-prev">← Prev region</button>
+            <span id="wt-step" class="wt-step">Ready</span>
+            <button type="button" class="btn btn-soft btn-xs" id="wt-next">Next region →</button>
+          </div>
+        </div>
+
+        <div class="label-chips" id="label-chips"></div>
+
+        <!-- Compact Reference Card for Selected Structure -->
+        <div class="info-card is-hidden" id="structure-info-card">
+          <div class="info-card-head">
+            <div>
+              <span class="pill-badge badge-coral" id="ic-badge">Verified Label</span>
+              <h4 id="ic-title">Structure Name</h4>
+            </div>
+            <button type="button" class="icon-btn sm" id="ic-close" aria-label="Close reference card">×</button>
+          </div>
+          <div class="info-grid">
+            <div><small>Location</small><p id="ic-location"></p></div>
+            <div><small>Function &amp; purpose</small><p id="ic-function"></p></div>
+            <div><small>Modality &amp; type</small><p id="ic-modality"></p></div>
+            <div><small>Reference-labelled features</small><p id="ic-features"></p></div>
+          </div>
+          <div class="ic-conditions">
+            <small>General educational context (associated conditions &amp; symptoms)</small>
+            <p id="ic-conditions"></p>
+          </div>
+        </div>
+
+        <!-- Manual Annotations List (for unlabelled images or custom learner notes) -->
+        <div class="manual-section is-hidden" id="manual-section">
+          <div class="manual-head">
+            <h4>Manual Learner Marks <span class="pill-badge badge-outline">Unverified · Private</span></h4>
+            <small>Click <strong>Manual Mark</strong> pin icon in the toolbar, then click anywhere on the scan.</small>
+          </div>
+          <div id="manual-list" class="manual-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Area 3: Collapsible Right BIT Assistant Panel -->
+    <aside class="bit-panel" id="bit-panel" aria-label="BIT AI Assistant">
+      <div class="bit-header">
+        <div class="bit-identity">
+          <div class="bit-avatar" aria-hidden="true">B</div>
+          <div>
+            <h3>BIT Assistant</h3>
+            <span class="bit-model-chip" id="bit-model-chip">{{ primary_model }}</span>
+          </div>
+        </div>
+        <div class="bit-header-actions">
+          <button type="button" class="icon-btn sm" id="btn-bit-clear" title="Clear chat history for this case">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="icon-btn sm" id="btn-bit-collapse" title="Collapse BIT panel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Scan Thumbnail -->
+      <div class="bit-context-box">
+        <img id="bit-thumb" class="bit-thumb" alt="Selected scan thumbnail">
+        <div class="bit-thumb-meta">
+          <strong id="bit-thumb-title">No scan selected</strong>
+          <small id="bit-thumb-slice">—</small>
+          <span id="bit-privacy-note" class="bit-privacy-tag">Checking AI mode…</span>
+        </div>
+      </div>
+
+      {% if not ai_configured %}
+      <div class="bit-banner bit-banner-warn" id="bit-key-banner">
+        <strong>API key not configured.</strong> Set <code>GEMINI_API_KEY</code> in your local <code>.env</code> file to activate live Gemma 4 answers. All viewer tools remain active.
+      </div>
+      {% endif %}
+
+      <!-- Suggested Questions -->
+      <div class="bit-suggestions" id="bit-suggestions">
+        <button type="button" class="suggestion-chip">What type of scan is this?</button>
+        <button type="button" class="suggestion-chip">Explain the highlighted structure.</button>
+        <button type="button" class="suggestion-chip">What does this organ do?</button>
+        <button type="button" class="suggestion-chip">What does the reference lesion label mean?</button>
+        <button type="button" class="suggestion-chip">What conditions are commonly associated with these findings?</button>
+        <button type="button" class="suggestion-chip">What information is missing from this image?</button>
+      </div>
+
+      <!-- Error / 503 Recovery Notice -->
+      <div class="bit-error-card is-hidden" id="bit-error-card" role="alert">
+        <div class="bit-error-title" id="bit-error-title">AI temporarily unavailable</div>
+        <p id="bit-error-msg"></p>
+        <div class="bit-error-actions">
+          <span class="bit-error-code" id="bit-error-code"></span>
+          <button type="button" class="btn btn-primary btn-xs" id="btn-bit-retry">Retry</button>
+        </div>
+      </div>
+
+      <!-- Chat History -->
+      <div class="bit-messages" id="bit-messages" aria-live="polite">
+        <div class="bit-empty">
+          <strong>Hi! I'm BIT.</strong>
+          <p>I explain verified reference labels and scan anatomy using Google Gemma 4 (<code>{{ primary_model }}</code>, fallback <code>{{ fallback_model }}</code>). Educational only — never a clinical diagnosis.</p>
+        </div>
+      </div>
+
+      <!-- Composer -->
+      <form class="bit-composer" id="bit-form">
+        <textarea id="bit-input" rows="2" placeholder="Ask BIT about this scan, slice, or label…" maxlength="2000"></textarea>
+        <div class="bit-composer-foot">
+          <small>Gemma 4 · Non-clinical education</small>
+          <button type="submit" class="btn btn-primary btn-sm" id="btn-bit-send">
+            <span>Send</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </form>
+    </aside>
+  </div>
+</div>
+
+<!-- Datasets Status Modal -->
+<div class="modal-backdrop is-hidden" id="datasets-modal" role="dialog" aria-modal="true" aria-labelledby="datasets-modal-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="datasets-modal-title">Local Research Datasets &amp; Permissions</h3>
+      <button type="button" class="icon-btn sm" id="datasets-modal-close">×</button>
+    </div>
+    <p class="modal-sub">anotBLiss reads datasets read-only from your local machine and keeps real clinical research images local by default.</p>
+    <div id="datasets-table-wrap"></div>
+  </div>
+</div>
+
+<!-- Upload Metadata Modal -->
+<div class="modal-backdrop is-hidden" id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="upload-modal-title">Upload Local Teaching Image</h3>
+      <button type="button" class="icon-btn sm" id="upload-modal-close">×</button>
+    </div>
+    <p class="modal-sub">Private to your account. Do <strong>not</strong> upload patient-identifying data. EXIF metadata is stripped automatically; verified pixel labels are unavailable.</p>
+    <form id="upload-form" class="auth-form">
+      <div class="field">
+        <label for="up-title">Case title</label>
+        <input id="up-title" type="text" placeholder="Example MRI slice" required>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="up-organ">Organ</label>
+          <select id="up-organ">
+            <option value="Brain">Brain</option>
+            <option value="GI Tract">GI Tract</option>
+            <option value="Breast">Breast</option>
+            <option value="Chest">Chest</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="up-modality">Modality</label>
+          <input id="up-modality" type="text" placeholder="e.g., MRI T2 / X-Ray">
+        </div>
+      </div>
+      <div class="field">
+        <label for="up-notes">Notes (optional, non-identifying)</label>
+        <input id="up-notes" type="text" placeholder="Teaching objective or source note">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-soft" id="upload-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="upload-submit">Upload privately</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Manual Annotation Modal -->
+<div class="modal-backdrop is-hidden" id="annot-modal" role="dialog" aria-modal="true" aria-labelledby="annot-modal-title">
+  <div class="modal-card modal-sm">
+    <div class="modal-head">
+      <h3 id="annot-modal-title">Add Manual Region Note</h3>
+      <button type="button" class="icon-btn sm" id="annot-modal-close">×</button>
+    </div>
+    <p class="modal-sub">Manual marks are <strong>unverified learner annotations</strong> saved privately to your account.</p>
+    <form id="annot-form" class="auth-form">
+      <div class="field">
+        <label for="annot-label">Region label</label>
+        <input id="annot-label" type="text" placeholder="e.g., Region of interest" required maxlength="80">
+      </div>
+      <div class="field">
+        <label for="annot-note">Educational note</label>
+        <textarea id="annot-note" rows="3" placeholder="Observation or study question…" maxlength="400"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-soft" id="annot-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save mark</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Export Summary Popover Modal -->
+<div class="modal-backdrop is-hidden" id="export-modal" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+  <div class="modal-card modal-sm">
+    <div class="modal-head">
+      <h3 id="export-modal-title">Download Teaching Summary</h3>
+      <button type="button" class="icon-btn sm" id="export-modal-close">×</button>
+    </div>
+    <p class="modal-sub">Exports scan metadata, verified reference labels, manual notes, BIT replies (if any), limitations, and dataset citation.</p>
+    <div class="export-choices">
+      <a class="btn btn-primary btn-block" id="export-html-link" href="#" download>Download Printable HTML Summary</a>
+      <a class="btn btn-soft btn-block" id="export-json-link" href="#" download>Download Structured JSON Summary</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.ANOTBLISS_BOOT = {
+    primaryModel: {{ primary_model|tojson }},
+    fallbackModel: {{ fallback_model|tojson }},
+    aiConfigured: {{ ai_configured|tojson }},
+    userName: {{ user.full_name|tojson }}
+  };
+</script>
+<script src="{{ url_for('static', filename='js/lab.js') }}"></script>
+{% endblock %}

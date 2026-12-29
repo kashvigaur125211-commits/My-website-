@@ -1,0 +1,40 @@
+# Secrets and environment
+.env
+.env.*
+!.env.example
+
+# Runtime data, database, user uploads, caches
+instance/
+uploads/
+cache/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Medical research datasets (never commit datasets to Git)
+*.mnc
+*.mnc.gz
+*.nii
+*.nii.gz
+*.dcm
+AnotBliss_BrainWeb_Normal_and_MS_Datasets/
+BUS-UCLM*/
+kvasir-dataset-v2/
+kvasir-seg/
+sample_100/
+trans_t1_a/
+datasets/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

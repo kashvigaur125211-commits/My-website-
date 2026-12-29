@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+{% block title %}anotBLiss — Access Portal{% endblock %}
+{% block body_class %}auth-body{% endblock %}
+
+{% block content %}
+<main class="auth-shell">
+  <!-- Left Editorial Anatomy Showcase -->
+  <section class="auth-brand-panel" aria-label="anotBLiss introduction">
+    <div class="brand-lockup">
+      <svg class="brand-logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="36" height="36" rx="12" fill="#EDE8FA"/>
+        <path d="M20 9.5c-4.7 0-8.4 3.1-9.2 7.2-.9.5-1.5 1.5-1.5 2.6 0 1.4.9 2.6 2.2 3-.1 3.7 2.4 7.1 6.2 7.9 1 .2 1.8-.5 1.8-1.5V11c0-.8-.7-1.5-1.5-1.5Z" stroke="#392849" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M20 9.5c4.7 0 8.4 3.1 9.2 7.2.9.5 1.5 1.5 1.5 2.6 0 1.4-.9 2.6-2.2 3 .1 3.7-2.4 7.1-6.2 7.9-1 .2-1.8-.5-1.8-1.5V11c0-.8.7-1.5 1.5-1.5Z" stroke="#7863C7" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M14.2 16.2c1.8-.4 3.1.8 3.1 2.4M14.6 23.2c1.6.1 2.7-.9 2.7-2.2M25.8 16.2c-1.8-.4-3.1.8-3.1 2.4M25.4 23.2c-1.6.1-2.7-.9-2.7-2.2" stroke="#392849" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="25.8" cy="19.6" r="2.6" fill="#E76F67"/>
+      </svg>
+      <span class="brand-wordmark">anot<span class="wordmark-accent">BLiss</span></span>
+    </div>
+
+    <div class="auth-hero-copy">
+      <div class="hero-eyebrow">Digital Anatomy &amp; Research Lab</div>
+      <h1>Explore. Annotate. Understand.</h1>
+      <p class="hero-subtitle">
+        A calm, evidence-first medical imaging workspace for students and researchers. Inspect verified anatomical masks, walk through multi-slice scans, and ask BIT (Gemma 4) for clear educational explanations.
+      </p>
+    </div>
+
+    <!-- Original Stylized Anatomy Illustration -->
+    <div class="anatomy-illustration" aria-hidden="true">
+      <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+            <stop offset="68%" stop-color="#EDE8FA" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#EDE8FA" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="210" cy="132" rx="168" ry="118" fill="url(#halo)"/>
+        <circle cx="210" cy="132" r="98" stroke="#D7CFF0" stroke-width="1.2" stroke-dasharray="5 6"/>
+        <circle cx="210" cy="132" r="78" stroke="#C5B9E8" stroke-width="1.1"/>
+        <!-- Subtle scan axis crosshairs -->
+        <line x1="78" y1="132" x2="342" y2="132" stroke="#D7CFF0" stroke-width="1" stroke-dasharray="3 4"/>
+        <line x1="210" y1="30" x2="210" y2="234" stroke="#D7CFF0" stroke-width="1" stroke-dasharray="3 4"/>
+
+        <!-- Stylized Axial Brain Silhouette -->
+        <path d="M204 54C170 55 144 77 139 109C129 114 125 127 128 139C126 156 135 174 149 185C162 199 181 208 202 208C205 208 207 205 207 202V57C207 55 206 54 204 54Z" fill="#FFFFFF" stroke="#392849" stroke-width="2"/>
+        <path d="M216 54C250 55 276 77 281 109C291 114 295 127 292 139C294 156 285 174 271 185C258 199 239 208 218 208C215 208 213 205 213 202V57C213 55 214 54 216 54Z" fill="#FBF9FE" stroke="#7863C7" stroke-width="2"/>
+
+        <!-- Cortical Sulci / Gyri Flow Lines -->
+        <path d="M198 76C180 78 166 91 163 108C152 114 148 128 153 141C148 156 156 172 172 179C182 184 191 184 198 182" stroke="#9B86D6" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M222 76C240 78 254 91 257 108C268 114 272 128 267 141C272 156 264 172 248 179C238 184 229 184 222 182" stroke="#7863C7" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+        <path d="M192 98C178 102 172 114 175 126M190 144C176 146 171 158 176 168" stroke="#392849" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+        <path d="M228 98C242 102 248 114 245 126M230 144C244 146 249 158 244 168" stroke="#7863C7" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+
+        <!-- Ventricles (Soft CSF Blue-Lilac) -->
+        <path d="M202 112C194 114 188 124 191 134C193 141 198 145 202 146V112Z" fill="#EDE8FA" stroke="#7863C7" stroke-width="1.2"/>
+        <path d="M218 112C226 114 232 124 229 134C227 141 222 145 218 146V112Z" fill="#EDE8FA" stroke="#7863C7" stroke-width="1.2"/>
+
+        <!-- Highlighted Coral Region Callout (Verified Annotation Concept) -->
+        <circle cx="246" cy="118" r="14" fill="#E76F67" fill-opacity="0.18"/>
+        <circle cx="246" cy="118" r="6.5" fill="#E76F67"/>
+        <line x1="252" y1="114" x2="318" y2="78" stroke="#E76F67" stroke-width="1.5"/>
+        <circle cx="318" cy="78" r="3" fill="#E76F67"/>
+
+        <!-- Floating Minimal Annotation Pills -->
+        <g transform="translate(300, 52)">
+          <rect width="108" height="32" rx="16" fill="#FFFFFF" stroke="#EDE8FA"/>
+          <circle cx="16" cy="16" r="4.5" fill="#E76F67"/>
+          <text x="27" y="20" fill="#392849" font-size="11" font-family="Inter, sans-serif" font-weight="600">Verified ROI</text>
+        </g>
+        <g transform="translate(14, 72)">
+          <rect width="114" height="32" rx="16" fill="#FFFFFF" stroke="#EDE8FA"/>
+          <circle cx="16" cy="16" r="4.5" fill="#7863C7"/>
+          <text x="27" y="20" fill="#392849" font-size="11" font-family="Inter, sans-serif" font-weight="600">181 MRI Slices</text>
+        </g>
+        <g transform="translate(18, 178)">
+          <rect width="128" height="32" rx="16" fill="#FFFFFF" stroke="#EDE8FA"/>
+          <circle cx="16" cy="16" r="4.5" fill="#56B2E0"/>
+          <text x="27" y="20" fill="#392849" font-size="11" font-family="Inter, sans-serif" font-weight="600">BIT · Gemma 4</text>
+        </g>
+        <g transform="translate(292, 180)">
+          <rect width="114" height="32" rx="16" fill="#FFFFFF" stroke="#EDE8FA"/>
+          <circle cx="16" cy="16" r="4.5" fill="#4ABA8A"/>
+          <text x="27" y="20" fill="#392849" font-size="11" font-family="Inter, sans-serif" font-weight="600">4 Modalities</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="auth-highlights">
+      <div class="highlight-item">
+        <span class="hl-dot"></span>
+        <span>Verified masks separated from AI explanations</span>
+      </div>
+      <div class="highlight-item">
+        <span class="hl-dot hl-coral"></span>
+        <span>Private per-account workspace &amp; local-first privacy</span>
+      </div>
+      <div class="highlight-item">
+        <span class="hl-dot hl-plum"></span>
+        <span>Brain MRI · GI Endoscopy · Breast US · Chest X-Ray</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Right Auth Form Card -->
+  <section class="auth-form-panel">
+    <div class="auth-card">
+      <div class="auth-tabs" role="tablist" aria-label="Account access mode">
+        <button type="button" class="auth-tab is-active" data-mode="register" role="tab" aria-selected="true" id="tab-register">Create account</button>
+        <button type="button" class="auth-tab" data-mode="login" role="tab" aria-selected="false" id="tab-login">Sign in</button>
+      </div>
+
+      <div id="auth-alert" class="form-alert is-hidden" role="alert"></div>
+
+      <!-- Registration Form -->
+      <form id="register-form" class="auth-form" novalidate>
+        <div class="auth-form-head">
+          <h2>Create your lab account</h2>
+          <p>For educational and research access only. Do not enter patient-identifying details.</p>
+        </div>
+
+        <div class="field">
+          <label for="reg-name">Full name</label>
+          <input id="reg-name" name="full_name" type="text" autocomplete="name" placeholder="Dr. Maya Rao" required>
+          <span class="field-error" data-for="full_name"></span>
+        </div>
+
+        <div class="field">
+          <label for="reg-email">Email address</label>
+          <input id="reg-email" name="email" type="email" autocomplete="email" placeholder="maya@university.edu" required>
+          <span class="field-error" data-for="email"></span>
+        </div>
+
+        <div class="field">
+          <label for="reg-institute">Institute name</label>
+          <input id="reg-institute" name="institute" type="text" autocomplete="organization" placeholder="Department of Biomedical Imaging" required>
+          <span class="field-error" data-for="institute"></span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <div class="password-wrap">
+              <input id="reg-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required>
+              <button type="button" class="pw-toggle" data-target="reg-password" aria-label="Toggle password visibility">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <span class="field-error" data-for="password"></span>
+          </div>
+
+          <div class="field">
+            <label for="reg-confirm">Confirm password</label>
+            <div class="password-wrap">
+              <input id="reg-confirm" name="confirm_password" type="password" autocomplete="new-password" placeholder="Repeat password" required>
+              <button type="button" class="pw-toggle" data-target="reg-confirm" aria-label="Toggle confirm password visibility">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <span class="field-error" data-for="confirm_password"></span>
+          </div>
+        </div>
+
+        <label class="checkbox-field" for="reg-disclaimer">
+          <input id="reg-disclaimer" name="disclaimer_accepted" type="checkbox" required>
+          <span>I accept the <strong>research &amp; education disclaimer</strong>: anotBLiss is strictly non-clinical, does not provide medical diagnoses, and I will not upload patient-identifying details.</span>
+        </label>
+        <span class="field-error" data-for="disclaimer_accepted"></span>
+
+        <button type="submit" class="btn btn-primary btn-block" id="btn-register">
+          <span>Create account</span>
+        </button>
+
+        <p class="auth-switch-hint">
+          Already registered? <button type="button" class="text-link" data-switch="login">Sign in to your workspace</button>
+        </p>
+      </form>
+
+      <!-- Sign In Form -->
+      <form id="login-form" class="auth-form is-hidden" novalidate>
+        <div class="auth-form-head">
+          <h2>Welcome back</h2>
+          <p>Sign in to resume your private cases, manual annotations, and BIT study history.</p>
+        </div>
+
+        <div class="field">
+          <label for="login-email">Email address</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" placeholder="maya@university.edu" required>
+        </div>
+
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="password-wrap">
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+            <button type="button" class="pw-toggle" data-target="login-password" aria-label="Toggle password visibility">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="btn-login">
+          <span>Sign in</span>
+        </button>
+
+        <p class="auth-switch-hint">
+          New to anotBLiss? <button type="button" class="text-link" data-switch="register">Create an account</button>
+        </p>
+      </form>
+
+      <div class="auth-privacy-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span>Passwords are securely hashed locally in SQLite. No patient-identifying data collected.</span>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}
