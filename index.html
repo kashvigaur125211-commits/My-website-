@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>anotBLiss — Explore. Annotate. Understand.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/styles.css">
+  <style>
+    .pages-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+    .pages-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .pages-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-soft, #e5dff4);
+      background: #ffffff;
+      color: #392849;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .btn-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(57, 40, 73, 0.08);
+    }
+    .btn-pill.is-primary {
+      background: #7863c7;
+      border-color: #7863c7;
+      color: #ffffff;
+    }
+    .pages-hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #ebe5f7;
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 18px 48px rgba(57, 40, 73, 0.06);
+      margin-bottom: 28px;
+    }
+    @media (max-width: 920px) {
+      .pages-hero { grid-template-columns: 1fr; padding: 24px; }
+      .demo-grid { grid-template-columns: 1fr !important; }
+      .pillars-grid { grid-template-columns: 1fr !important; }
+    }
+    .pages-notice {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #f6f3fc;
+      border: 1px solid #e4dcf7;
+      color: #4b3960;
+      font-size: 0.88rem;
+      margin-bottom: 28px;
+    }
+    .demo-section {
+      background: #ffffff;
+      border: 1px solid #ebe5f7;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 14px 40px rgba(57, 40, 73, 0.05);
+      margin-bottom: 28px;
+    }
+    .demo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .modality-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mod-tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #e3dbf5;
+      background: #faf8fe;
+      color: #4b3960;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mod-tab.is-active {
+      background: #392849;
+      border-color: #392849;
+      color: #ffffff;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .viewer-box {
+      background: #1d1527;
+      border-radius: 18px;
+      padding: 20px;
+      color: #f7f4fc;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .viewer-stage {
+      position: relative;
+      height: 290px;
+      border-radius: 12px;
+      background: radial-gradient(circle at center, #2d213d 0%, #150f1d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .viewer-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+    .viewer-controls input[type="range"] {
+      flex: 1;
+      min-width: 140px;
+      accent-color: #9b86d6;
+    }
+    .info-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .concept-card {
+      border: 1px solid #ebe5f7;
+      border-radius: 16px;
+      padding: 16px;
+      background: #fcfbfe;
+    }
+    .concept-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .tag-class { background: #ede8fa; color: #5b45a8; }
+    .tag-seg { background: #fde9e7; color: #b9443c; }
+    .tag-ai { background: #e5f4fb; color: #1b6d94; }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .pillar-card {
+      background: #ffffff;
+      border: 1px solid #ebe5f7;
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .pillar-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      color: #392849;
+    }
+    .pillar-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #5b4e6b;
+      line-height: 1.55;
+    }
+    .code-box {
+      background: #22192d;
+      color: #efeaf8;
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body class="auth-body">
+  <div class="pages-wrap">
+    <header class="pages-nav">
+      <div class="brand-lockup">
+        <svg class="brand-logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="12" fill="#EDE8FA"/>
+          <path d="M20 9.5c-4.7 0-8.4 3.1-9.2 7.2-.9.5-1.5 1.5-1.5 2.6 0 1.4.9 2.6 2.2 3-.1 3.7 2.4 7.1 6.2 7.9 1 .2 1.8-.5 1.8-1.5V11c0-.8-.7-1.5-1.5-1.5Z" stroke="#392849" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M20 9.5c4.7 0 8.4 3.1 9.2 7.2.9.5 1.5 1.5 1.5 2.6 0 1.4-.9 2.6-2.2 3 .1 3.7-2.4 7.1-6.2 7.9-1 .2-1.8-.5-1.8-1.5V11c0-.8.7-1.5 1.5-1.5Z" stroke="#7863C7" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="25.8" cy="19.6" r="2.6" fill="#E76F67"/>
+        </svg>
+        <span class="brand-wordmark">anot<span class="wordmark-accent">BLiss</span></span>
+      </div>
+      <div class="pages-nav-actions">
+        <a class="btn-pill" href="#quickstart">Run Locally</a>
+        <a class="btn-pill is-primary" href="https://github.com/kashvigaur125211-commits/My-website-" target="_blank" rel="noopener">View GitHub Repo</a>
+      </div>
+    </header>
+
+    <div class="pages-notice">
+      <strong>Educational &amp; Research Notice:</strong>
+      <span>anotBLiss is strictly non-clinical. It does not diagnose disease, prescribe treatment, or replace qualified clinical judgment.</span>
+    </div>
+
+    <section class="pages-hero">
+      <div class="auth-hero-copy">
+        <div class="hero-eyebrow">Digital Anatomy &amp; Research Lab</div>
+        <h1>Explore. Annotate. Understand.</h1>
+        <p class="hero-subtitle">
+          A calm, evidence-first medical imaging workspace built with Python Flask, SQLite, NiBabel, and Google Gemma 4. Inspect verified anatomical masks, walk through 181-slice MRI scans, and separate ground-truth labels from AI explanations.
+        </p>
+        <div class="auth-highlights" style="margin-top: 20px;">
+          <div class="highlight-item"><span class="hl-dot"></span><span>Verified masks separated from AI explanations</span></div>
+          <div class="highlight-item"><span class="hl-dot hl-coral"></span><span>Private per-account workspace &amp; EXIF-stripped uploads</span></div>
+          <div class="highlight-item"><span class="hl-dot hl-plum"></span><span>Brain MRI · GI Endoscopy · Breast US · Chest X-Ray</span></div>
+        </div>
+      </div>
+
+      <div class="anatomy-illustration" aria-hidden="true">
+        <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+              <stop offset="68%" stop-color="#EDE8FA" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#EDE8FA" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="210" cy="132" rx="168" ry="118" fill="url(#halo)"/>
+          <circle cx="210" cy="132" r="98" stroke="#D7CFF0" stroke-width="1.2" stroke-dasharray="5 6"/>
+          <circle cx="210" cy="132" r="78" stroke="#C5B9E8" stroke-width="1.1"/>
+          <line x1="78" y1="132" x2="342" y2="132" stroke="#D7CFF0" stroke-width="1" stroke-dasharray="3 4"/>
+          <line x1="210" y1="30" x2="210" y2="234" stroke="#D7CFF0" stroke-width="1" stroke-dasharray="3 4"/>
+          <path d="M204 54C170 55 144 77 139 109C129 114 125 127 128 139C126 156 135 174 149 185C162 199 181 208 202 208C205 208 207 205 207 202V57C207 55 206 54 204 54Z" fill="#FFFFFF" stroke="#392849" stroke-width="2"/>
+          <path d="M216 54C250 55 276 77 281 109C291 114 295 127 292 139C294 156 285 174 271 185C258 199 239 208 218 208C215 208 213 205 213 202V57C213 55 214 54 216 54Z" fill="#FBF9FE" stroke="#7863C7" stroke-width="2"/>
+          <path d="M202 112C194 114 188 124 191 134C193 141 198 145 202 146V112Z" fill="#EDE8FA" stroke="#7863C7" stroke-width="1.2"/>
+          <path d="M218 112C226 114 232 124 229 134C227 141 222 145 218 146V112Z" fill="#EDE8FA" stroke="#7863C7" stroke-width="1.2"/>
+          <circle cx="246" cy="118" r="14" fill="#E76F67" fill-opacity="0.18"/>
+          <circle cx="246" cy="118" r="6.5" fill="#E76F67"/>
+          <line x1="252" y1="114" x2="318" y2="78" stroke="#E76F67" stroke-width="1.5"/>
+          <circle cx="318" cy="78" r="3" fill="#E76F67"/>
+          <g transform="translate(300, 52)">
+            <rect width="108" height="32" rx="16" fill="#FFFFFF" stroke="#EDE8FA"/>
+            <circle cx="16" cy="16" r="4.5" fill="#E76F67"/>
+            <text x="27" y="20" fill="#392849" font-size="11" font-family="Inter, sans-serif" font-weight="600">Verified ROI</text>
+          </g>
+          <g transform="translate(14, 72)">
+            <rect width="114" height="32" rx="16" fill="#FFFFFF" stroke="#EDE8FA"/>
+            <circle cx="16" cy="16" r="4.5" fill="#7863C7"/>
+            <text x="27" y="20" fill="#392849" font-size="11" font-family="Inter, sans-serif" font-weight="600">181 MRI Slices</text>
+          </g>
+          <g transform="translate(18, 178)">
+            <rect width="128" height="32" rx="16" fill="#FFFFFF" stroke="#EDE8FA"/>
+            <circle cx="16" cy="16" r="4.5" fill="#56B2E0"/>
+            <text x="27" y="20" fill="#392849" font-size="11" font-family="Inter, sans-serif" font-weight="600">BIT · Gemma 4</text>
+          </g>
+          <g transform="translate(292, 180)">
+            <rect width="114" height="32" rx="16" fill="#FFFFFF" stroke="#EDE8FA"/>
+            <circle cx="16" cy="16" r="4.5" fill="#4ABA8A"/>
+            <text x="27" y="20" fill="#392849" font-size="11" font-family="Inter, sans-serif" font-weight="600">4 Modalities</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="demo-section" aria-label="Interactive Lab Preview">
+      <div class="demo-header">
+        <div>
+          <h2 style="margin:0 0 4px; color:#392849;">Interactive Lab Preview</h2>
+          <p style="margin:0; font-size:0.9rem; color:#5b4e6b;">Explore how anotBLiss separates reference classification, verified segmentation masks, and BIT AI explanations.</p>
+        </div>
+        <div class="modality-tabs" role="tablist">
+          <button type="button" class="mod-tab is-active" data-mod="brainweb">BrainWeb MRI</button>
+          <button type="button" class="mod-tab" data-mod="kvasir-seg">Kvasir-SEG</button>
+          <button type="button" class="mod-tab" data-mod="c3vd">C3VD Colon</button>
+          <button type="button" class="mod-tab" data-mod="bus">BUS-UCLM US</button>
+          <button type="button" class="mod-tab" data-mod="cxr">Chest X-Ray</button>
+        </div>
+      </div>
+
+      <div class="demo-grid">
+        <div class="viewer-box">
+          <div class="viewer-stage">
+            <svg id="preview-svg" viewBox="0 0 320 220" width="320" height="220" aria-label="Simulated scan slice">
+              <ellipse id="organ-outer" cx="160" cy="110" rx="84" ry="96" fill="#3d324d" stroke="#8d7ec2" stroke-width="2"/>
+              <ellipse id="organ-inner" cx="160" cy="110" rx="64" ry="74" fill="#524468"/>
+              <path d="M150 86 C140 94, 140 124, 152 132 M170 86 C180 94, 180 124, 168 132" stroke="#1d1527" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <circle id="roi-overlay" cx="192" cy="96" r="14" fill="#e76f67" fill-opacity="0.55" stroke="#ff9f98" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="viewer-controls">
+            <label for="slice-slider">Slice <strong id="slice-num">90</strong> / <span id="slice-max">181</span></label>
+            <input id="slice-slider" type="range" min="1" max="181" value="90">
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input id="roi-toggle" type="checkbox" checked>
+              <span>Verified ROI Mask</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="info-stack">
+          <div class="concept-card">
+            <span class="concept-tag tag-class">1. Classification</span>
+            <h4 id="card-class-title" style="margin:0 0 4px; color:#392849;">BrainWeb T2 MS Lesion Phantom</h4>
+            <p id="card-class-desc" style="margin:0; font-size:0.88rem; color:#5b4e6b;">Simulated axial T2 MRI volume (`brainweb_t2_msles2_1mm.mnc.gz`) with 181 slices.</p>
+          </div>
+          <div class="concept-card">
+            <span class="concept-tag tag-seg">2. Segmentation</span>
+            <h4 id="card-seg-title" style="margin:0 0 4px; color:#392849;">Verified Label Volume (0–10)</h4>
+            <p id="card-seg-desc" style="margin:0; font-size:0.88rem; color:#5b4e6b;">Pixel-aligned tissue masks including 3,512 simulated MS lesion voxels.</p>
+          </div>
+          <div class="concept-card">
+            <span class="concept-tag tag-ai">3. BIT · Gemma 4 Explanation</span>
+            <h4 id="card-ai-title" style="margin:0 0 4px; color:#392849;">Educational Guidance</h4>
+            <p id="card-ai-desc" style="margin:0; font-size:0.88rem; color:#5b4e6b;">Hyperintense periventricular regions in T2-weighted phantoms contrast against CSF and white matter for teaching boundary recognition.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pillars-grid">
+      <div class="pillar-card">
+        <h3>Local-First Privacy</h3>
+        <p>Private uploads strip EXIF metadata by re-encoding to PNG and stay scoped to your local SQLite account. Real clinical datasets never leave your machine.</p>
+      </div>
+      <div class="pillar-card">
+        <h3>Gemma 4 BIT Assistant</h3>
+        <p>Uses official Google Gemma 4 (`gemma-4-26b-a4b-it` with `gemma-4-31b-it` fallback) with bounded retries and clear error reporting.</p>
+      </div>
+      <div class="pillar-card">
+        <h3>Teaching Summary Export</h3>
+        <p>Export printable HTML and structured JSON educational summaries of your inspected slices, verified masks, and learner pins.</p>
+      </div>
+    </section>
+
+    <section id="quickstart" class="demo-section">
+      <h2 style="margin:0 0 8px; color:#392849;">Run the Full Flask Lab Locally</h2>
+      <p style="margin:0 0 14px; font-size:0.92rem; color:#5b4e6b;">
+        Cloudflare Pages hosts this static showcase. To run the full interactive Python Flask backend (`app.py`), SQLite workspace, NiBabel volume loader, and Gemma 4 assistant:
+      </p>
+      <div class="code-box">git clone https://github.com/kashvigaur125211-commits/My-website-.git<br>cd My-website-<br>python3 -m pip install -r requirements.txt<br>python3 app.py<br># Open http://127.0.0.1:5000</div>
+    </section>
+  </div>
+
+  <script>
+    const modalities = {
+      brainweb: {
+        max: 181,
+        def: 90,
+        roi: true,
+        classTitle: "BrainWeb T2 MS Lesion Phantom",
+        classDesc: "Simulated axial T2 MRI volume (brainweb_t2_msles2_1mm.mnc.gz) with 181 slices.",
+        segTitle: "Verified Label Volume (0–10)",
+        segDesc: "Pixel-aligned tissue masks including 3,512 simulated MS lesion voxels.",
+        aiDesc: "Hyperintense periventricular regions in T2-weighted phantoms contrast against CSF and white matter for teaching boundary recognition."
+      },
+      "kvasir-seg": {
+        max: 18,
+        def: 1,
+        roi: true,
+        classTitle: "Kvasir-SEG GI Endoscopy",
+        classDesc: "Gastrointestinal endoscopy frames paired with ground-truth polyp masks.",
+        segTitle: "Verified Polyp Mask",
+        segDesc: "Pixel-aligned polyp segmentation mask; image bytes remain local-only for AI.",
+        aiDesc: "BIT explains mucosal morphology and polyp margin characteristics using metadata without transmitting clinical image bytes."
+      },
+      c3vd: {
+        max: 61,
+        def: 24,
+        roi: false,
+        classTitle: "C3VD Colon Phantom (trans_t1_a)",
+        classDesc: "61-frame colonoscopy phantom walkthrough for sequential luminal navigation.",
+        segTitle: "Sequential Walkthrough Frame",
+        segDesc: "Supports frame-by-frame inspection and manual learner pin annotations.",
+        aiDesc: "Approved phantom frames let BIT describe haustral folds and lumen orientation across consecutive frames."
+      },
+      bus: {
+        max: 18,
+        def: 1,
+        roi: true,
+        classTitle: "BUS-UCLM Breast Ultrasound",
+        classDesc: "Breast ultrasound scans with matched lesion segmentation masks.",
+        segTitle: "Verified Ultrasound Lesion Mask",
+        segDesc: "Highlights acoustic boundary regions while keeping image bytes local.",
+        aiDesc: "Explains echogenicity and posterior acoustic features based on structured case metadata."
+      },
+      cxr: {
+        max: 18,
+        def: 1,
+        roi: true,
+        classTitle: "Chest X-Ray Synthetic Nodule (sample_100)",
+        classDesc: "Synthetic chest radiograph pairs with matched nodule masks.",
+        segTitle: "Verified Synthetic Nodule Mask",
+        segDesc: "Approved synthetic scan with pixel-aligned nodule region overlay.",
+        aiDesc: "Walks learners through thoracic landmarks and synthetic nodule localization."
+      }
+    };
+
+    const slider = document.getElementById("slice-slider");
+    const sliceNum = document.getElementById("slice-num");
+    const sliceMax = document.getElementById("slice-max");
+    const roiToggle = document.getElementById("roi-toggle");
+    const roiOverlay = document.getElementById("roi-overlay");
+    const organInner = document.getElementById("organ-inner");
+
+    function updateSlice() {
+      const val = Number(slider.value);
+      const max = Number(slider.max);
+      sliceNum.textContent = val;
+      const ratio = val / max;
+      const rx = 44 + Math.sin(ratio * Math.PI) * 28;
+      const ry = 50 + Math.sin(ratio * Math.PI) * 32;
+      organInner.setAttribute("rx", rx.toFixed(1));
+      organInner.setAttribute("ry", ry.toFixed(1));
+      roiOverlay.style.display = roiToggle.checked ? "block" : "none";
+      roiOverlay.setAttribute("r", (8 + Math.sin(ratio * Math.PI) * 8).toFixed(1));
+    }
+
+    document.querySelectorAll(".mod-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mod-tab").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        const m = modalities[btn.dataset.mod];
+        slider.max = m.max;
+        slider.value = m.def;
+        sliceMax.textContent = m.max;
+        roiToggle.checked = m.roi;
+        document.getElementById("card-class-title").textContent = m.classTitle;
+        document.getElementById("card-class-desc").textContent = m.classDesc;
+        document.getElementById("card-seg-title").textContent = m.segTitle;
+        document.getElementById("card-seg-desc").textContent = m.segDesc;
+        document.getElementById("card-ai-desc").textContent = m.aiDesc;
+        updateSlice();
+      });
+    });
+
+    slider.addEventListener("input", updateSlice);
+    roiToggle.addEventListener("change", updateSlice);
+    updateSlice();
+  </script>
+</body>
+</html>
